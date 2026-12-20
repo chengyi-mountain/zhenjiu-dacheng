@@ -853,7 +853,7 @@ function openFigZoom(src, cap){
   d.addEventListener('click', e => { if (e.target === d) close(); });
   d.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX - innerWidth / 2, e.clientY - innerHeight / 2); }, { passive: false });
   img.addEventListener('dblclick', e => { const ux = e.clientX - innerWidth / 2, uy = e.clientY - innerHeight / 2; if (s <= fitS * 1.08) zoomAt(2.8, ux, uy); else fit(); });
-  $$('.fz-bar button', d).forEach(b => b.onclick = () => { const z = b.dataset.z; if (z === 'fit') fit(); else zoomAt(z === '+' ? 1.45 : 1 / 1.45, 0, 0); });
+  $$('.fz-bar button', d).forEach(b => b.onclick = () => { const z = b.dataset.z; if (z === 'fit') fit(); else zoomAt(z === '+' ? 1.45 : 1 / 1.45, z === '+' ? -img.naturalWidth * s * 0.25 : 0, 0); });
   const ptrs = new Map(); let p0 = null;
   img.addEventListener('pointerdown', e => { e.preventDefault(); try { img.setPointerCapture(e.pointerId); } catch(_){} ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); d.classList.add('drag'); if (ptrs.size === 2){ const a = [...ptrs.values()]; p0 = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, s, tx, ty, mx: (a[0].x + a[1].x) / 2, my: (a[0].y + a[1].y) / 2 }; } });
   img.addEventListener('pointermove', e => { const q = ptrs.get(e.pointerId); if (!q) return; const dx = e.clientX - q.x, dy = e.clientY - q.y; q.x = e.clientX; q.y = e.clientY;
